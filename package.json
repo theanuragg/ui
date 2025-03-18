@@ -13,12 +13,12 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "turbo run build",
-    "build:cli": "turbo --filter=shadcn build",
-    "build:registry": "pnpm --filter=www,v4 build:registry && pnpm --filter=www,v4 lint:fix && pnpm format:write -- --loglevel silent",
+    "build": "node init && turbo run build",
+    "build:cli": "node init && turbo --filter=shadcn build",
+    "build:registry": "node init && pnpm --filter=www,v4 build:registry && pnpm --filter=www,v4 lint:fix && pnpm format:write -- --loglevel silent",
     "registry:build": "turbo run registry:build && pnpm lint:fix && pnpm format:write -- --loglevel silent",
     "registry:capture": "pnpm --filter=www registry:capture",
-    "dev": "turbo run dev --parallel",
+    "dev": "node init && turbo run dev --parallel",
     "shadcn-ui:dev": "turbo --filter=shadcn-ui dev",
     "shadcn-ui": "pnpm --filter=shadcn-ui start:dev",
     "shadcn-ui:test": "pnpm --filter=shadcn-ui test",
